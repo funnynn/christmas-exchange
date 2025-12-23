@@ -4,6 +4,12 @@
       <h1>🎄 壹零智聖誕交換禮物 🎁</h1>
       <div class="nav">
         <button 
+          @click="showRulesModal = true" 
+          class="rules-btn"
+        >
+          📖 遊戲規則
+        </button>
+        <button 
           @click="currentPage = 'intro'" 
           :class="{ active: currentPage === 'intro' }"
         >
@@ -250,6 +256,105 @@
       </div>
     </div>
 
+    <!-- 遊戲規則對話框 -->
+    <div v-if="showRulesModal" class="modal modal-dark" @click.self="showRulesModal = false">
+      <div class="rules-modal-content">
+        <button class="close-btn" @click="showRulesModal = false">✕</button>
+        
+        <h2>🎄 104 第一屆聖誕交換禮物 🎁</h2>
+        
+        <div class="rules-section">
+          <div class="info-box">
+            <p><strong>📅 時間：</strong>12/26（五）19:45、交換禮物約 21:45 開始</p>
+            <p><strong>📍 地點：</strong>胡博諺家</p>
+          </div>
+          
+          <p class="intro-text">為了讓交換禮物不只是「抽 → 拆 → 結束」，這次設計了一些小規則跟遊戲，希望整個過程更有趣、也更有參與感👇</p>
+          
+          <div class="rule-block">
+            <h3>🎁 交換禮物說明</h3>
+            <div class="rule-item">
+              <span class="number">1️⃣</span>
+              <div class="rule-content">
+                <strong>禮物主題：《希望我的高中生活有它》</strong>
+                <p>預算約 1,000 元左右，自由發揮，但當天需要簡單說明「為什麼你的禮物符合這個主題」，大家票選出最符合主題 MVP 👉 免付當天餐費</p>
+              </div>
+            </div>
+            <div class="rule-item">
+              <span class="number">2️⃣</span>
+              <div class="rule-content">
+                <strong>Ban 禮物機制（避免雷品）</strong>
+                <p>每人可提出 1 樣「自己不想收到的東西」，例：Funny ban 馬克杯、Ann ban 口紅，被 ban 的品項所有人都不能買，沒特別雷的也可以不提</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="rule-block">
+            <h3>🎲 流程說明</h3>
+            <div class="rule-item">
+              <span class="number">1️⃣</span>
+              <div class="rule-content">
+                <strong>猜猜我是誰</strong>
+                <p>每人準備 3 個描述自己的敘述（個性 / 喜好 / 討厭 / 做過的事都可），大家完成後，每人會拿到一張作答紙，猜每張敘述是誰，猜對 1 人得 1 分，最高分者享有【優先選禮物權】</p>
+              </div>
+            </div>
+            <div class="rule-item">
+              <span class="number">2️⃣</span>
+              <div class="rule-content">
+                <strong>你以為這禮物是你的嗎</strong>
+                <p>中間可能會有一個小環節，有「再次交換禮物」的可能（細節我再想一下 😆）</p>
+              </div>
+            </div>
+            <div class="rule-item">
+              <span class="number">3️⃣</span>
+              <div class="rule-content">
+                <strong>想拆禮物？先解任務</strong>
+                <p>每份禮物裡都會有一張 任務卡，內容類似小 challenge / 模仿 / 小任務，約 1 分鐘內可完成、趣味為主，完成後才能拆禮物</p>
+                <p class="note">抽到的人請盡量配合，不要讓場面冷掉 🙏</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="rule-block">
+            <h3>🎒 攜帶物品</h3>
+            <ul class="checklist">
+              <li>禮物一份</li>
+              <li>筆一支</li>
+              <li>一顆準備好玩遊戲的心 ❤️</li>
+            </ul>
+            <div class="warning-box">
+              <p><strong>⚠️ 包裝小提醒：</strong></p>
+              <p>希望不要一眼看出禮物是誰送的，禮物本身包好後，再用一個「看不到內容的袋子」裝起來</p>
+              <p class="example">例如：你去專櫃買飾品，櫃姊除了幫你把飾品裝盒以外，還會拿品牌的紙袋裝，但我不希望大家看到最終包裝好的樣子，所以就再隨便拿塑膠袋包裝帶來</p>
+              <ul>
+                <li>拍攝的照片會是櫃姐包裝好的樣子</li>
+                <li>帶來的時候會是櫃姐包裝好的樣子外加一個看不到禮物的袋子</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="rule-block">
+            <h3>📂 事前準備</h3>
+            <ul class="checklist">
+              <li>上傳「猜猜我是誰」的 3 個敘述</li>
+              <li>上傳「你的禮物照片」至「任務卡」處並填寫你的任務內容</li>
+            </ul>
+          </div>
+          
+          <div class="rule-block attention-block">
+            <h3>⚠️ 注意事項</h3>
+            <ul>
+              <li>這次沒有主持人，我也是玩家之一，所以請大家先把規則看熟</li>
+              <li>我想用手機＋Pocket 3 記錄過程，希望有人能幫忙錄影、也希望有人幫大家拍照 📸</li>
+              <li>難得聚在一起、也是我們第一次一起交換禮物，所以花了一些時間想了這些流程，請盡量配合流程，一起留下好回憶！</li>
+            </ul>
+          </div>
+        </div>
+        
+        <button @click="showRulesModal = false" class="close-rules-btn">知道了！</button>
+      </div>
+    </div>
+
     <!-- 管理者登入對話框 -->
     <div v-if="showAdminLogin" class="modal" @click.self="showAdminLogin = false">
       <div class="modal-content">
@@ -283,6 +388,7 @@ export default {
     const showIntroForm = ref(false)
     const showTaskForm = ref(false)
     const showAdminLogin = ref(false)
+    const showRulesModal = ref(false)
     const isAdmin = ref(false)
     const adminPassword = ref('')
     const adminError = ref('')
@@ -310,7 +416,7 @@ export default {
     const showDeletePassword = ref(false)
     
     // 管理者密碼（實際使用時可改為環境變數）
-    const ADMIN_PASSWORD = 'christmas2025'
+    const ADMIN_PASSWORD = 'christmas2024'
     
     // 猜猜我是誰數據
     const intros = ref([])
@@ -606,6 +712,7 @@ export default {
       showIntroForm,
       showTaskForm,
       showAdminLogin,
+      showRulesModal,
       isAdmin,
       adminPassword,
       adminError,
@@ -793,6 +900,19 @@ export default {
 
     .nav button.admin-btn:hover {
       background: linear-gradient(135deg, #1a7a42 0%, #134d2a 100%);
+    }
+
+    .nav button.rules-btn {
+      background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+      color: #165b33;
+      border-color: #c41e3a;
+      font-weight: 700;
+    }
+
+    .nav button.rules-btn:hover {
+      background: linear-gradient(135deg, #ffed4e 0%, #ffe066 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(255,215,0,0.5);
     }
 
     .main {
@@ -1558,6 +1678,211 @@ export default {
       padding: 12px;
       border-radius: 8px;
       border: 2px solid #c41e3a;
+    }
+
+    /* 遊戲規則彈窗樣式 */
+    .rules-modal-content {
+      background: linear-gradient(135deg, #ffffff 0%, #fff5e6 100%);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 800px;
+      width: 95%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 
+        0 20px 60px rgba(0,0,0,0.4),
+        0 0 0 5px #c41e3a,
+        0 0 0 8px #ffd700;
+      position: relative;
+    }
+
+    .rules-modal-content h2 {
+      text-align: center;
+      color: #c41e3a;
+      font-size: 1.8rem;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+      padding-bottom: 20px;
+      border-bottom: 3px solid #ffd700;
+    }
+
+    .rules-section {
+      color: #333;
+      line-height: 1.8;
+    }
+
+    .info-box {
+      background: linear-gradient(135deg, #165b33 0%, #0f3d22 100%);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      border: 3px solid #ffd700;
+    }
+
+    .info-box p {
+      color: white;
+      margin: 8px 0;
+      font-size: 1.1rem;
+    }
+
+    .intro-text {
+      background: rgba(255,215,0,0.1);
+      padding: 15px;
+      border-left: 4px solid #ffd700;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    .rule-block {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      border: 3px solid #ffd700;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .rule-block h3 {
+      color: #165b33;
+      font-size: 1.5rem;
+      margin-top: 0;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #ffd700;
+    }
+
+    .rule-item {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+      align-items: flex-start;
+    }
+
+    .rule-item .number {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .rule-item .rule-content {
+      flex: 1;
+    }
+
+    .rule-item .rule-content strong {
+      color: #c41e3a;
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .rule-item .rule-content p {
+      margin: 8px 0;
+      color: #555;
+    }
+
+    .rule-item .rule-content .note {
+      color: #999;
+      font-size: 0.95rem;
+      font-style: italic;
+    }
+
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .checklist li {
+      padding: 10px 0;
+      padding-left: 30px;
+      position: relative;
+      color: #333;
+    }
+
+    .checklist li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #165b33;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .warning-box {
+      background: rgba(196,30,58,0.05);
+      padding: 20px;
+      border-radius: 10px;
+      border: 2px solid #c41e3a;
+      margin-top: 15px;
+    }
+
+    .warning-box p {
+      margin: 10px 0;
+      color: #333;
+    }
+
+    .warning-box .example {
+      background: white;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 0.95rem;
+      color: #666;
+    }
+
+    .warning-box ul {
+      margin: 10px 0;
+      padding-left: 20px;
+    }
+
+    .warning-box li {
+      color: #555;
+      margin: 5px 0;
+    }
+
+    .attention-block {
+      background: linear-gradient(135deg, #fff5e6 0%, #ffe9cc 100%);
+      border-color: #c41e3a;
+    }
+
+    .attention-block ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .attention-block li {
+      padding: 12px 0;
+      padding-left: 35px;
+      position: relative;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .attention-block li::before {
+      content: '⚠️';
+      position: absolute;
+      left: 0;
+      font-size: 1.2rem;
+    }
+
+    .close-rules-btn {
+      width: 100%;
+      padding: 18px;
+      border: 3px solid #ffd700;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 30px;
+      transition: all 0.3s;
+      box-shadow: 0 5px 15px rgba(196,30,58,0.3);
+    }
+
+    .close-rules-btn:hover {
+      background: linear-gradient(135deg, #e02444 0%, #a00000 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(196,30,58,0.5);
     }
 
     .modal-content img {
